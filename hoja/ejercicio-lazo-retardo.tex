@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\definecolor{rojo}{HTML}{C62828}
+\definecolor{azul}{HTML}{3B6FE0}
+\definecolor{gris}{HTML}{5F5E5A}
+
+\newtcolorbox{caja}[1][]{colback=gray!5,colframe=gris,boxrule=0.6pt,arc=2pt,#1}
+\newtcolorbox{clave}{colback=rojo!6,colframe=rojo,boxrule=0.8pt,arc=2pt}
+\newtcolorbox{ejemplo}{colback=azul!5,colframe=azul,boxrule=0.6pt,arc=2pt,title=Así se hace la primera fila,fonttitle=\bfseries\small,coltitle=white,colbacktitle=azul}
+
+\newcommand{\hueco}{\rule{0pt}{0.9cm}}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\textbf{Ejercicio a mano: un lazo de control con retardo}\\[2pt]
+\large Del lazo cerrado básico al retardo que provoca el propio regulador}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5cm}
+
+\begin{caja}
+\textbf{El sistema: una ducha que se ajusta paso a paso.} Quieres que la temperatura llegue a $r = 10$. En cada paso $k$ haces tres cosas:
+\begin{align*}
+&\text{1. Mides:} && y_m(k) \quad\text{(lo que ve el sensor)}\\
+&\text{2. Calculas la corrección:} && u(k) = \alpha\,\bigl(r - y_m(k)\bigr)\\
+&\text{3. La aplicas a la planta:} && y(k+1) = y(k) + u(k)
+\end{align*}
+\textbf{Vocabulario.} $y$ es la salida de la \emph{planta}; $y_m$ es la medida del \emph{sensor}; $r - y_m$ es el \emph{error}; $u$ es la acción del \emph{controlador}; $\alpha$ es la \emph{ganancia} (en lenguaje de Gustavo, $\alpha = K_p K$).
+
+\textbf{Condición inicial en todas las partes:} $y(0)=0$, y todo lo anterior a $k=0$ vale $0$.
+\end{caja}
+
+%-------------------------------------------------------------
+\section*{Parte 1. Sensor perfecto, corrección suave}
+
+El sensor ve la temperatura real: $y_m(k) = y(k)$. Usa $\alpha = 0{,}5$.
+
+\begin{ejemplo}
+$k=0$: \quad $y_m(0) = y(0) = 0$ \quad$\Rightarrow$\quad error $= 10 - 0 = 10$ \quad$\Rightarrow$\quad $u(0) = 0{,}5 \cdot 10 = 5$\\[2pt]
+\phantom{$k=0$:} \quad $y(1) = y(0) + u(0) = 0 + 5 = 5$. \quad La fila siguiente empieza con $y(1)=5$.
+\end{ejemplo}
+
+\begin{center}
+\begin{tabular}{|c|>{\centering}p{2cm}|>{\centering}p{2.8cm}|>{\centering}p{2.8cm}|>{\centering\arraybackslash}p{2.4cm}|}
+\hline
+$k$ & $y(k)$ & error $=10-y_m(k)$ & $u(k)=0{,}5\cdot$error & $y(k+1)$\\ \hline
+0 & 0 & 10 & 5 & 5 \\ \hline
+1 &\hueco & & & \\ \hline
+2 &\hueco & & & \\ \hline
+3 &\hueco & & & \\ \hline
+4 &\hueco & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Preguntas.} ¿Llega a 10? ¿Se pasa en algún momento? ¿Qué fracción del error queda después de cada paso?
+
+%-------------------------------------------------------------
+\newpage
+\section*{Parte 2. Sensor perfecto, corrección fuerte}
+
+Igual que la Parte 1, primero con $\alpha = 1{,}5$ y luego con $\alpha = 2{,}5$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c||c|c|c|c|}
+\hline
+\multicolumn{5}{|c||}{$\alpha = 1{,}5$} & \multicolumn{4}{c|}{$\alpha = 2{,}5$}\\ \hline
+$k$ & $y(k)$ & error & $u(k)$ & $y(k+1)$ & $y(k)$ & error & $u(k)$ & $y(k+1)$\\ \hline
+0 & 0 & 10 & 15 & 15 & 0 & 10 & 25 & 25\\ \hline
+1 &\hueco\hspace{1.2cm} &\hspace{1.2cm} &\hspace{1.2cm} &\hspace{1.2cm} &\hspace{1.2cm} &\hspace{1.2cm} &\hspace{1.2cm} &\hspace{1.2cm}\\ \hline
+2 &\hueco & & & & & & & \\ \hline
+3 &\hueco & & & & & & & \\ \hline
+4 &\hueco & & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Preguntas.} ¿Cuál converge, cuál oscila y cuál se dispara?
+
+\textbf{Para pensar (la primera condición de estabilidad).} Llama $e(k) = 10 - y(k)$. Sustituye la regla de la ducha y demuestra que
+\[
+e(k+1) = (1-\alpha)\, e(k).
+\]
+\emph{Pista:} $e(k+1) = 10 - y(k+1) = 10 - y(k) - \alpha\,(10 - y(k))$. ¿Para qué valores de $\alpha$ se achica el error en cada paso?
+
+\vspace{2.5cm}
+
+%-------------------------------------------------------------
+\newpage
+\section*{Parte 3. El sensor ve con un paso de retraso}
+
+Ahora la medida llega tarde: $y_m(k) = y(k-1)$. Ese es el \textbf{tiempo muerto}, $d = 1$ paso. Recuerda que $y(-1) = 0$.
+
+\begin{ejemplo}
+$k=0$: $y_m(0) = y(-1) = 0$ $\Rightarrow$ error $=10$ $\Rightarrow$ $u(0)=5$ $\Rightarrow$ $y(1)=5$.\\[2pt]
+$k=1$: $y_m(1) = y(0) = 0$ (¡todavía no ve el 5!) $\Rightarrow$ error $=10$ $\Rightarrow$ $u(1)=5$ $\Rightarrow$ $y(2)=10$.
+\end{ejemplo}
+
+\begin{center}
+\begin{tabular}{|c|>{\centering}p{1.8cm}|>{\centering}p{2.6cm}|>{\centering}p{2.2cm}|>{\centering}p{2.2cm}|>{\centering\arraybackslash}p{2cm}|}
+\hline
+\multicolumn{6}{|c|}{$\alpha = 0{,}5$, \quad $d=1$}\\ \hline
+$k$ & $y(k)$ & $y_m(k)=y(k-1)$ & error & $u(k)$ & $y(k+1)$\\ \hline
+0 & 0 & 0 & 10 & 5 & 5\\ \hline
+1 & 5 & 0 & 10 & 5 & 10\\ \hline
+2 &\hueco & & & & \\ \hline
+3 &\hueco & & & & \\ \hline
+4 &\hueco & & & & \\ \hline
+5 &\hueco & & & & \\ \hline
+6 &\hueco & & & & \\ \hline
+7 &\hueco & & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Preguntas.} Con la misma $\alpha$ de la Parte 1, ¿ahora se pasa de 10? Eso es el \textbf{sobrepaso}.
+
+Repite con $\alpha = 1{,}5$ (5 filas) y compara con la Parte 2:
+
+\begin{center}
+\begin{tabular}{|c|>{\centering}p{1.8cm}|>{\centering}p{2.6cm}|>{\centering}p{2.2cm}|>{\centering}p{2.2cm}|>{\centering\arraybackslash}p{2cm}|}
+\hline
+\multicolumn{6}{|c|}{$\alpha = 1{,}5$, \quad $d=1$}\\ \hline
+$k$ & $y(k)$ & $y_m(k)=y(k-1)$ & error & $u(k)$ & $y(k+1)$\\ \hline
+0 &\hueco & & & & \\ \hline
+1 &\hueco & & & & \\ \hline
+2 &\hueco & & & & \\ \hline
+3 &\hueco & & & & \\ \hline
+4 &\hueco & & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Para pensar (opcional).} Con retardo, el error cumple $e(k+1) = e(k) - \alpha\, e(k-1)$. Propón $e(k) = z^k$ y llega a $z^2 - z + \alpha = 0$. Si las raíces son complejas, su módulo es $\sqrt{\alpha}$. ¿Para qué $\alpha$ se achica el error?
+
+%-------------------------------------------------------------
+\newpage
+\section*{Parte 4. Tu tesis: el retardo lo provoca el propio regulador}
+
+\begin{clave}
+Una corrección grande congestiona la red, y por eso la siguiente medida llega tarde:
+\[
+y_m(k) =
+\begin{cases}
+y(k) & \text{si } |u(k-1)| \le 4 \quad\text{(red tranquila, sin retardo)}\\[2pt]
+y(k-1) & \text{si } |u(k-1)| > 4 \quad\text{(red congestionada, medida vieja)}
+\end{cases}
+\]
+Usa $\alpha = 1{,}5$ y $u(-1)=0$.
+\end{clave}
+
+\begin{ejemplo}
+$k=0$: $|u(-1)| = 0 \le 4$ $\Rightarrow$ $y_m(0) = y(0) = 0$ $\Rightarrow$ error $=10$ $\Rightarrow$ $u(0)=15$ $\Rightarrow$ $y(1)=15$.\\[2pt]
+$k=1$: $|u(0)| = 15 > 4$ $\Rightarrow$ red congestionada $\Rightarrow$ $y_m(1) = y(0) = 0$ $\Rightarrow$ \dots
+\end{ejemplo}
+
+\begin{center}
+\begin{tabular}{|c|>{\centering}p{1.6cm}|>{\centering}p{1.8cm}|>{\centering}p{2.4cm}|>{\centering}p{1.6cm}|>{\centering}p{1.8cm}|>{\centering\arraybackslash}p{1.8cm}|}
+\hline
+$k$ & $y(k)$ & $|u(k-1)|$ & ¿retardo? $y_m(k)$ & error & $u(k)$ & $y(k+1)$\\ \hline
+0 & 0 & 0 & no: $y(0)=0$ & 10 & 15 & 15\\ \hline
+1 &\hueco & & & & & \\ \hline
+2 &\hueco & & & & & \\ \hline
+3 &\hueco & & & & & \\ \hline
+4 &\hueco & & & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Preguntas.}
+\begin{enumerate}[leftmargin=*]
+\item Cerca del objetivo las correcciones son pequeñas y no hay retardo. Según la Parte 2, ¿$\alpha = 1{,}5$ debería ser estable?
+\item ¿Qué pasó en realidad? ¿Por qué el sistema nunca llega a la zona tranquila?
+\item Escribe en una frase qué significa esto para quien analiza la estabilidad suponiendo un retardo fijo.
+\end{enumerate}
+
+\vspace{3cm}
+
+%-------------------------------------------------------------
+\newpage
+\section*{Soluciones}
+\textit{Mira esta página solo después de terminar.}
+
+\subsection*{Parte 1 ($\alpha=0{,}5$, sin retardo)}
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$k$ & $y(k)$ & error & $u(k)$ & $y(k+1)$\\ \midrule
+0 & 0 & 10 & 5 & 5\\
+1 & 5 & 5 & 2,5 & 7,5\\
+2 & 7,5 & 2,5 & 1,25 & 8,75\\
+3 & 8,75 & 1,25 & 0,625 & 9,375\\
+4 & 9,375 & 0,625 & 0,3125 & 9,6875\\ \bottomrule
+\end{tabular}
+\end{center}
+Converge sin pasarse y el error se reduce a la mitad en cada paso.
+
+\subsection*{Parte 2 (sin retardo)}
+\begin{center}
+\begin{tabular}{c|cccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{$\alpha=1{,}5$} & \multicolumn{4}{c}{$\alpha=2{,}5$}\\
+$k$ & $y(k)$ & error & $u(k)$ & $y(k+1)$ & $y(k)$ & error & $u(k)$ & $y(k+1)$\\ \midrule
+0 & 0 & 10 & 15 & 15 & 0 & 10 & 25 & 25\\
+1 & 15 & $-5$ & $-7{,}5$ & 7,5 & 25 & $-15$ & $-37{,}5$ & $-12{,}5$\\
+2 & 7,5 & 2,5 & 3,75 & 11,25 & $-12{,}5$ & 22,5 & 56,25 & 43,75\\
+3 & 11,25 & $-1{,}25$ & $-1{,}875$ & 9,375 & 43,75 & $-33{,}75$ & $-84{,}375$ & $-40{,}625$\\
+4 & 9,375 & 0,625 & 0,9375 & 10,3125 & $-40{,}625$ & 50,625 & 126,5625 & 85,9375\\ \bottomrule
+\end{tabular}
+\end{center}
+Con $\alpha=1{,}5$ oscila pero converge (el error se multiplica por $-0{,}5$). Con $\alpha=2{,}5$ se dispara (el error se multiplica por $-1{,}5$). Como $e(k+1)=(1-\alpha)e(k)$, el error se achica si $|1-\alpha|<1$, es decir, \textbf{si $0<\alpha<2$}.
+
+\subsection*{Parte 3 (retardo de un paso)}
+\begin{center}
+\begin{tabular}{c|ccccc}
+\toprule
+\multicolumn{6}{c}{$\alpha=0{,}5$}\\
+$k$ & $y(k)$ & $y_m(k)$ & error & $u(k)$ & $y(k+1)$\\ \midrule
+0 & 0 & 0 & 10 & 5 & 5\\
+1 & 5 & 0 & 10 & 5 & 10\\
+2 & 10 & 5 & 5 & 2,5 & 12,5\\
+3 & 12,5 & 10 & 0 & 0 & 12,5\\
+4 & 12,5 & 12,5 & $-2{,}5$ & $-1{,}25$ & 11,25\\
+5 & 11,25 & 12,5 & $-2{,}5$ & $-1{,}25$ & 10\\
+6 & 10 & 11,25 & $-1{,}25$ & $-0{,}625$ & 9,375\\
+7 & 9,375 & 10 & 0 & 0 & 9,375\\ \bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{c|ccccc}
+\toprule
+\multicolumn{6}{c}{$\alpha=1{,}5$}\\
+$k$ & $y(k)$ & $y_m(k)$ & error & $u(k)$ & $y(k+1)$\\ \midrule
+0 & 0 & 0 & 10 & 15 & 15\\
+1 & 15 & 0 & 10 & 15 & 30\\
+2 & 30 & 15 & $-5$ & $-7{,}5$ & 22,5\\
+3 & 22,5 & 30 & $-20$ & $-30$ & $-7{,}5$\\
+4 & $-7{,}5$ & 22,5 & $-12{,}5$ & $-18{,}75$ & $-26{,}25$\\ \bottomrule
+\end{tabular}
+\end{center}
+Con $\alpha=0{,}5$ aparece un \textbf{sobrepaso hasta 12,5}, que sin retardo no existía. Con $\alpha=1{,}5$, que sin retardo era estable, ahora se dispara. En la ecuación $z^2-z+\alpha=0$ el módulo de las raíces es $\sqrt{\alpha}$, así que el límite baja de 2 a \textbf{1}. \textbf{El retardo reduce cuánto puedes corregir.}
+
+\subsection*{Parte 4 (retardo provocado por la acción)}
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$k$ & $y(k)$ & $|u(k-1)|$ & $y_m(k)$ & error & $u(k)$ & $y(k+1)$\\ \midrule
+0 & 0 & 0 & $y(0)=0$ & 10 & 15 & 15\\
+1 & 15 & 15 & $y(0)=0$ & 10 & 15 & 30\\
+2 & 30 & 15 & $y(1)=15$ & $-5$ & $-7{,}5$ & 22,5\\
+3 & 22,5 & 7,5 & $y(2)=30$ & $-20$ & $-30$ & $-7{,}5$\\
+4 & $-7{,}5$ & 30 & $y(3)=22{,}5$ & $-12{,}5$ & $-18{,}75$ & $-26{,}25$\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[leftmargin=*]
+\item Sí: sin retardo el límite es 2, y $1{,}5 < 2$.
+\item Diverge. Las correcciones son grandes desde el primer paso, así que la red queda siempre congestionada y el sensor siempre ve tarde. El sistema queda atrapado en el régimen $d=1$, donde $\alpha=1{,}5$ es inestable. \textbf{Su propia acción le pone el retardo.}
+\item Analizar con el retardo de la zona tranquila da un margen de estabilidad que no existe: \textbf{el análisis con retardo congelado es optimista}. Es lo que mostró el e4 en grande.
+\end{enumerate}
+
+\begin{caja}
+\textbf{Bono.} Para $d$ pasos de retardo, el límite exacto es $\alpha < 2\cos\!\left(\dfrac{d\pi}{2d+1}\right)$.
+Con $d=0$ da 2 y con $d=1$ da 1, como encontraste a mano. Con $d=4$ da $0{,}347$, el mismo valor que mediste por bisección en el e4.
+\end{caja}
+
+\end{document}
