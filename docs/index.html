@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delayed feedback simulator</title>
+<meta name="description" content="Interactive simulator: a feedback loop whose own actions add delay to its measurements.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="barra">
+    <span class="marca">delayed-feedback-sim</span>
+    <div class="idioma">
+      <button data-lang="en" class="activo">EN</button>
+      <button data-lang="es">ES</button>
+    </div>
+  </div>
+  <h1 data-i18n="titulo">When your own actions slow down what you see</h1>
+  <p class="bajada" data-i18n="bajada">A feedback loop with delay. Move the gain, change the sensor, and watch the loop break: first with a fixed delay, then with a delay caused by the controller itself.</p>
+</header>
+
+<main>
+  <section class="tarjeta ecuaciones">
+    <div><span class="eq">y<sub>m</sub>(k) = y(k − d(k))</span><span class="nota" data-i18n="eqSensor">sensor</span></div>
+    <div><span class="eq">u(k) = α · (r − y<sub>m</sub>(k))</span><span class="nota" data-i18n="eqControl">controller</span></div>
+    <div><span class="eq">y(k+1) = y(k) + u(k)</span><span class="nota" data-i18n="eqPlanta">plant</span></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2 data-i18n="presets">Worksheet presets</h2>
+    <div class="presets">
+      <button data-preset="1" data-i18n="p1">1 · Perfect sensor, α = 0.5</button>
+      <button data-preset="2" data-i18n="p2">2 · Perfect sensor, α = 1.5</button>
+      <button data-preset="3" data-i18n="p3">3 · Fixed delay d = 1, α = 0.5</button>
+      <button data-preset="4" data-i18n="p4">4 · Self-induced delay, α = 1.5</button>
+    </div>
+  </section>
+
+  <section class="rejilla">
+    <div class="tarjeta controles">
+      <h2 data-i18n="controles">Controls</h2>
+      <label><span data-i18n="ganancia">Gain α</span> <output id="vAlpha"></output>
+        <input type="range" id="alpha" min="0.05" max="2.5" step="0.05" value="0.5"></label>
+      <label><span data-i18n="sensor">Sensor</span>
+        <select id="sensor">
+          <option value="perfecto" data-i18n="sPerfecto">Perfect (no delay)</option>
+          <option value="fijo" data-i18n="sFijo">Fixed delay</option>
+          <option value="endogeno" data-i18n="sEndogeno">Self-induced delay</option>
+        </select></label>
+      <label id="filaD"><span data-i18n="retardo">Delay d (steps)</span> <output id="vD"></output>
+        <input type="range" id="d" min="1" max="4" step="1" value="1"></label>
+      <label id="filaUmbral"><span data-i18n="umbral">Congestion threshold |u|</span> <output id="vUmbral"></output>
+        <input type="range" id="umbral" min="1" max="30" step="1" value="4"></label>
+      <label><span data-i18n="referencia">Setpoint r</span> <output id="vR"></output>
+        <input type="range" id="r" min="1" max="20" step="1" value="10"></label>
+      <label><span data-i18n="pasos">Steps</span> <output id="vPasos"></output>
+        <input type="range" id="pasos" min="8" max="60" step="1" value="24"></label>
+      <div id="estado" class="estado"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2 data-i18n="trayectoria">Trajectory</h2>
+      <canvas id="grafica" height="320"></canvas>
+      <div class="leyenda">
+        <span><i class="l-y"></i><span data-i18n="lY">real output y(k)</span></span>
+        <span><i class="l-ym"></i><span data-i18n="lYm">what the sensor sees y<sub>m</sub>(k)</span></span>
+        <span><i class="l-r"></i><span data-i18n="lR">setpoint r</span></span>
+        <span><i class="l-d"></i><span data-i18n="lD">step with delay</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2 data-i18n="mapa">Stability map</h2>
+    <p class="explica" data-i18n="mapaExplica">Green: the loop settles. Red: it diverges. The first row is what a classical analysis predicts when it assumes the calm-state delay. The last row is what actually happens when large corrections congest the channel.</p>
+    <canvas id="mapa" height="170"></canvas>
+  </section>
+
+  <section class="tarjeta">
+    <h2 data-i18n="tabla">Step by step (compare with your hand calculation)</h2>
+    <div class="desplaza"><table id="tabla"></table></div>
+  </section>
+
+  <section class="tarjeta idea">
+    <h2 data-i18n="ideaTitulo">The idea in one line</h2>
+    <p data-i18n="idea">If the controller's actions change the delay with which it observes, then analysing stability with a fixed delay gives a margin that does not exist. Here the frozen analysis says α &lt; 2; the real loop only tolerates α &lt; 1.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="pie">Python reference implementation, worksheet and tests in the</span>
+  <a href="https://github.com/CamposJulca/delayed-feedback-sim">GitHub repo</a> ·
+  <a href="ejercicio-lazo-retardo.pdf" data-i18n="hoja">worksheet (PDF, Spanish)</a> ·
+  Cristhiam Daniel Campos Julca
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

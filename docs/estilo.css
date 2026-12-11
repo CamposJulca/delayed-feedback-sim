@@ -1,0 +1,75 @@
+:root {
+  --fondo: #f6f5f1;
+  --tarjeta: #ffffff;
+  --tinta: #1f2328;
+  --suave: #5f6368;
+  --borde: #e2e0d8;
+  --acento: #1f6feb;
+  --rojo: #c62828;
+  --verde: #2e9e6b;
+  --naranja: #d98a1f;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header, main, footer { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.barra { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 8px; }
+.marca { font-family: var(--mono); font-size: 14px; color: var(--suave); }
+.idioma button {
+  font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--borde);
+  background: var(--tarjeta); cursor: pointer; color: var(--suave);
+}
+.idioma button:first-child { border-radius: 6px 0 0 6px; }
+.idioma button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.idioma button.activo { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 18px 0 8px; letter-spacing: -0.01em; }
+.bajada { color: var(--suave); max-width: 720px; margin: 0 0 22px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--suave); margin: 0 0 12px; }
+.tarjeta {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px;
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.ecuaciones { display: flex; flex-wrap: wrap; gap: 10px 36px; }
+.ecuaciones div { display: flex; align-items: baseline; gap: 10px; }
+.eq { font-family: var(--mono); font-size: 15px; }
+.nota { font-size: 12px; color: var(--suave); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets button {
+  font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--borde); background: var(--fondo); color: var(--tinta);
+}
+.presets button:hover { border-color: var(--acento); }
+.presets button.activo { background: var(--acento); color: #fff; border-color: var(--acento); }
+.rejilla { display: grid; grid-template-columns: 300px 1fr; gap: 16px; }
+.rejilla .tarjeta { margin-bottom: 0; }
+.rejilla + .tarjeta { margin-top: 16px; }
+@media (max-width: 820px) { .rejilla { grid-template-columns: 1fr; } }
+.controles label { display: block; font-size: 14px; margin-bottom: 14px; }
+.controles output { float: right; font-family: var(--mono); color: var(--acento); }
+.controles input[type=range] { width: 100%; margin-top: 6px; accent-color: var(--acento); }
+.controles select {
+  width: 100%; margin-top: 6px; font: inherit; padding: 6px 8px;
+  border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo);
+}
+.estado { margin-top: 8px; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+.estado.ok { background: #e6f5ee; color: #1d6b48; }
+.estado.mal { background: #fdecec; color: var(--rojo); }
+canvas { width: 100%; display: block; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--suave); margin-top: 8px; }
+.leyenda i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+.l-y { background: var(--acento); }
+.l-ym { background: repeating-linear-gradient(90deg, var(--naranja) 0 4px, transparent 4px 7px); }
+.l-r { background: repeating-linear-gradient(90deg, #888 0 6px, transparent 6px 10px); }
+.l-d { background: rgba(198, 40, 40, 0.25); height: 10px !important; }
+.explica { color: var(--suave); font-size: 14px; margin: 0 0 12px; max-width: 760px; }
+.desplaza { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--mono); font-size: 13px; width: 100%; }
+th, td { padding: 5px 10px; text-align: right; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+th { color: var(--suave); font-weight: 600; }
+tr.retardo td { background: rgba(198, 40, 40, 0.07); }
+.idea p { margin: 0; font-size: 17px; max-width: 820px; }
+footer { color: var(--suave); font-size: 13px; padding-top: 6px; padding-bottom: 40px; }
+footer a { color: var(--acento); }
