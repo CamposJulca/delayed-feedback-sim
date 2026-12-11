@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-y-js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias
+        run: pip install -r requirements.txt pytest
+
+      - name: Pruebas en Python (hoja + teoria)
+        run: pytest -v tests/
+
+      - name: Casos de referencia al dia
+        run: |
+          python python/exportar_casos.py
+          git diff --exit-code docs/casos.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Paridad JavaScript vs Python
+        run: node --test tests/paridad.test.mjs
